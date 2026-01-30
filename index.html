@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+}
+.screen{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hidden{display:none;}
+
+button,input,select{
+  padding:10px;
+  font-size:16px;
+  margin-top:10px;
+}
+
+.fade-out{opacity:0;transition:opacity .8s ease;}
+.fade-in{opacity:1;transition:opacity 1.2s ease;}
+
+#maze{
+  position:relative;
+  width:300px;
+  height:300px;
+  background:url("424dca0ca04170f1e5921c14c03e36eb_1768409531461.jpg") center/cover;
+}
+#cat{
+  width:50px;
+  position:absolute;
+  top:10px;
+  left:10px;
+}
+#cake{
+  width:50px;
+  position:absolute;
+  bottom:10px;
+  right:10px;
+}
+
+/* Silgi ekranı */
+#scratchContainer{
+  position:relative;
+  width:100vw;
+  height:100vh;
+}
+#reveal{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+#cover{
+  position:absolute;
+  inset:0;
+  background:black;
+}
+canvas{
+  position:absolute;
+  inset:0;
+}
+</style>
+</head>
+<body>
+
+<!-- 1 ŞİFRE -->
+<div id="screen1" class="screen" style="background:url('08d704498c0fc0a89afc6928287ebafd_1768407395258.jpg') center/cover;">
+  <h2>Şifreyi gir 💌</h2>
+  <input id="password" placeholder="GG/AA/YYYY">
+  <button onclick="checkPassword()">Aç</button>
+</div>
+
+<!-- 2 LABİRENT -->
+<div id="screen2" class="screen hidden">
+  <audio id="music" src="XXXTENTACION_-_Revenge_(Audio)_1768407102970.mp3" loop></audio>
+  <h3>Kediyi keke götür 🐱🎂</h3>
+  <div id="maze">
+    <img id="cat" src="9f4dab9af5cabdd904ffec69f4c87772_1768409392608.jpg" draggable="true">
+    <img id="cake" src="2c302496197d48115f20a161aa49a9ea_1768409392588.jpg">
+  </div>
+</div>
+
+<!-- 3 SİLGİ EKRANI -->
+<div id="screen3" class="screen hidden">
+  <div id="scratchContainer">
+    <div id="reveal">
+      <h2>İYİ Kİ DOĞDUN BEBEĞİMMM 🥳🥳</h2>
+      <img src="da77d9abc83c947fbe9b7340864ec0e3_1768410403202.jpg" width="200"><br><br>
+      <img src="43eb18f0cbdcc9dfdeaa202fadd8b482_1768410403229.jpg" width="200">
+    </div>
+    <div id="cover"></div>
+    <canvas id="canvas"></canvas>
+  </div>
+  <button onclick="toFill()">Devam 💕</button>
+</div>
+
+<!-- 4 BOŞLUK -->
+<div id="fillScreen" class="screen hidden">
+  <p>Sevgilim
+    <select id="s1">
+      <option value="">-- seç --</option>
+      <option>olursan</option>
+      <option>olursa</option>
+    </select>
+  </p>
+  <p>pardon,</p>
+  <p>sevgilim
+    <select id="s2">
+      <option value="">-- seç --</option>
+      <option>olursan</option>
+      <option>olursa</option>
+    </select>
+  </p>
+  <button onclick="finish()">Devam</button>
+</div>
+
+<!-- 5 FİNAL -->
+<div id="finalScreen" class="screen hidden">
+  <h2>İyi ki doğdun,<br>iyi ki benimsin. 🖤</h2>
+</div>
+
+<script>
+function checkPassword(){
+  if(password.value==="30/01/2008"){
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+    music.volume=.3;
+    music.play();
+  }else alert("Yanlış şifre 💔");
+}
+
+cat.addEventListener("dragend",()=>{
+  const c=cat.getBoundingClientRect();
+  const k=cake.getBoundingClientRect();
+  if(Math.abs(c.left-k.left)<40 && Math.abs(c.top-k.top)<40){
+    screen2.classList.add("hidden");
+    screen3.classList.remove("hidden");
+    initScratch();
+  }
+});
+
+function initScratch(){
+  const canvas=document.getElementById("canvas");
+  const ctx=canvas.getContext("2d");
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  ctx.fillStyle="black";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.globalCompositeOperation="destination-out";
+  let drawing=false;
+
+  canvas.addEventListener("touchstart",()=>drawing=true);
+  canvas.addEventListener("touchend",()=>drawing=false);
+  canvas.addEventListener("touchmove",e=>{
+    if(!drawing)return;
+    const t=e.touches[0];
+    ctx.beginPath();
+    ctx.arc(t.clientX,t.clientY,25,0,Math.PI*2);
+    ctx.fill();
+  });
+}
+
+function toFill(){
+  screen3.classList.add("hidden");
+  fillScreen.classList.remove("hidden");
+}
+
+function finish(){
+  if(!s1.value||!s2.value){alert("İkisini de seç 💕");return;}
+  fillScreen.classList.add("fade-out");
+  setTimeout(()=>{
+    fillScreen.classList.add("hidden");
+    finalScreen.classList.remove("hidden");
+    finalScreen.classList.add("fade-in");
+  },800);
+}
+</script>
+
+</body>
+</html>
